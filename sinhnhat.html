@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>🎉 Happy Birthday 🎉</title>
+<style>
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #1a1a2e, #000);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+/* ================= CANVAS ================= */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* ================= CARD ================= */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 380px;
+    padding: 30px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(255,64,129,0.8);
+    animation: appear 2s forwards;
+    z-index: 10;
+}
+
+@keyframes appear {
+    to { transform: translate(-50%, -50%) scale(1); }
+}
+
+h1 {
+    font-size: 34px;
+    color: #ff66b2;
+    text-shadow: 0 0 15px #ff66b2;
+}
+
+.cake {
+    font-size: 80px;
+    margin: 15px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.message {
+    min-height: 140px;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-top: 10px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.6);
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 30px;
+    border-radius: 40px;
+    border: none;
+    background: linear-gradient(45deg, #ff4081, #ff79c6);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff4081;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.15);
+}
+
+/* ================= CONFETTI ================= */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); }
+}
+
+/* ================= HEARTS ================= */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 24px;
+    animation: fly 6s linear infinite;
+}
+
+@keyframes fly {
+    to {
+        transform: translateY(-130vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* ================= BALLOONS ================= */
+.balloon {
+    position: fixed;
+    bottom: -80px;
+    font-size: 40px;
+    animation: balloonFly 10s linear infinite;
+}
+
+@keyframes balloonFly {
+    to {
+        transform: translateY(-140vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+    <h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+    <div class="cake">🎂🕯️</div>
+    <div class="message" id="msg"></div>
+    <button onclick="startShow()">✨ BẤT NGỜ ✨</button>
+</div>
+
+<audio id="music" src="https://cdn.pixabay.com/audio/2022/03/15/audio_41b7d60c7b.mp3"></audio>
+
+<script>
+/* ================= TEXT ================= */
+const text = `Hôm nay là một ngày thật đặc biệt 🎉
+Chúc em tuổi mới:
+✨ Luôn hạnh phúc
+💖 Luôn được yêu thương
+💰 Tiền vào như nước
+🌟 Mọi điều ước đều thành hiện thực
+🎂 HAPPY BIRTHDAY 🎂`;
+
+function typeWriter() {
+    let i = 0;
+    const el = document.getElementById("msg");
+    el.innerHTML = "";
+    const timer = setInterval(() => {
+        el.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(timer);
+    }, 45);
+}
+
+/* ================= START ================= */
+function startShow() {
+    document.getElementById("music").play();
+    typeWriter();
+    confettiRain();
+    heartsFly();
+    balloons();
+    fireworksLoop();
+}
+
+/* ================= CONFETTI ================= */
+function confettiRain() {
+    for (let i = 0; i < 200; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = `hsl(${Math.random()*360},100%,50%)`;
+        c.style.animationDuration = Math.random()*3 + 2 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 6000);
+    }
+}
+
+/* ================= HEARTS ================= */
+function heartsFly() {
+    for (let i = 0; i < 50; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = Math.random()*4 + 4 + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 8000);
+    }
+}
+
+/* ================= BALLOONS ================= */
+function balloons() {
+    const icons = ["🎈","🎈","🎈"];
+    for (let i = 0; i < 20; i++) {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        b.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.animationDuration = Math.random()*5 + 6 + "s";
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 12000);
+    }
+}
+
+/* ================= FIREWORKS ================= */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let particles = [];
+
+function fireworks(x, y) {
+    for (let i = 0; i < 80; i++) {
+        particles.push({
+            x, y,
+            vx: Math.cos(i) * Math.random() * 6,
+            vy: Math.sin(i) * Math.random() * 6,
+            life: 100,
+            color: `hsl(${Math.random()*360},100%,60%)`
+        });
+    }
+}
+
+function animateFireworks() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, 3, 3);
+        if (p.life <= 0) particles.splice(i,1);
+    });
+    requestAnimationFrame(animateFireworks);
+}
+
+function fireworksLoop() {
+    setInterval(() => {
+        fireworks(Math.random()*canvas.width, Math.random()*canvas.height/2);
+    }, 600);
+    animateFireworks();
+}
+
+window.addEventListener("resize", () => {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+});
+</script>
+
+</body>
+</html>
